@@ -1,0 +1,17 @@
+{
+  "name": "AI Smart Travel Planner & Intelligent Trip Assistant",
+  "short_name": "AI Voyager",
+  "description": "Interactive vintage-styled travel planning sandbox with voice triggers, budgets estimators, and chatbots.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6efe0",
+  "theme_color": "#2c2214",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}

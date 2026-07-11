@@ -1,0 +1,940 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Dancing+Script:wght@600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Default/Light Theme */
+  --bg-parchment: #f6efe0;
+  --bg-parchment-dark: #ebdcb9;
+  --ink-dark: #2c2214;
+  --ink-medium: #54442e;
+  --ink-light: #806e53;
+  --gold-primary: #b38b36;
+  --gold-light: #d6af5a;
+  --gold-glow: rgba(214, 175, 90, 0.4);
+  
+  --glass-bg: rgba(44, 34, 20, 0.85);
+  --glass-border: rgba(214, 175, 90, 0.25);
+  --glass-text: #f6efe0;
+  
+  --accent-red: #8b2626;
+  --accent-green: #3a5f43;
+  
+  --shadow-vintage: 0 10px 30px rgba(44, 34, 20, 0.12);
+  --shadow-glass: 0 15px 35px rgba(0, 0, 0, 0.45);
+  
+  --font-header: 'Cinzel', Georgia, serif;
+  --font-handwritten: 'Dancing Script', cursive;
+  --font-ui: 'Outfit', sans-serif;
+}
+
+:root.dark-theme {
+  /* Sleek Dark Mode colors */
+  --bg-parchment: #1a1610;
+  --bg-parchment-dark: #2c2218;
+  --ink-dark: #ebdcb9;
+  --ink-medium: #cbbba1;
+  --ink-light: #8e7f69;
+  --gold-primary: #d6af5a;
+  --gold-light: #f3d489;
+  --gold-glow: rgba(214, 175, 90, 0.6);
+  
+  --glass-bg: rgba(26, 22, 16, 0.92);
+  --glass-border: rgba(214, 175, 90, 0.35);
+  --glass-text: #ebdcb9;
+  
+  --shadow-vintage: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --shadow-glass: 0 15px 40px rgba(0, 0, 0, 0.7);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+body {
+  font-family: var(--font-ui);
+  background-color: var(--bg-parchment);
+  color: var(--ink-dark);
+  overflow-x: hidden;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-parchment-dark);
+  border-left: 1px solid rgba(44, 34, 20, 0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-primary);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-light);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Vintage Paper Texture & Background */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  background-color: var(--bg-parchment);
+  background-image: 
+    radial-gradient(circle at center, transparent 35%, rgba(44, 34, 20, 0.25) 100%),
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  overflow: hidden;
+}
+
+/* Header & Banner Styles */
+.main-header {
+  height: 80px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  border-bottom: 2px solid var(--gold-primary);
+  background: rgba(246, 239, 224, 0.1);
+  backdrop-filter: blur(12px);
+  z-index: 10;
+  box-shadow: 0 4px 20px rgba(44, 34, 20, 0.06);
+  position: relative;
+}
+
+.logo-section h1 {
+  font-family: var(--font-header);
+  font-size: 1.8rem;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--ink-dark);
+  text-shadow: 1px 1px 0px var(--bg-parchment-dark);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-section span {
+  font-family: var(--font-handwritten);
+  color: var(--gold-primary);
+  font-size: 1.6rem;
+  font-weight: bold;
+  transform: rotate(-5deg);
+  display: inline-block;
+  margin-top: 5px;
+}
+
+.btn-vintage {
+  font-family: var(--font-header);
+  background: var(--bg-parchment-dark);
+  border: 1px solid rgba(44, 34, 20, 0.25);
+  color: var(--ink-dark);
+  padding: 8px 18px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  box-shadow: inset 0 0 4px rgba(44, 34, 20, 0.08);
+}
+
+.btn-vintage:hover {
+  background: var(--gold-primary);
+  color: #fff;
+  border-color: var(--gold-primary);
+  box-shadow: 0 4px 10px var(--gold-glow);
+  transform: translateY(-1.5px);
+}
+
+/* Map Layout and Containers */
+.map-workspace {
+  flex: 1;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  height: calc(100vh - 80px);
+}
+
+.map-viewport {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 20px;
+}
+
+/* SVG Maps Styling */
+.svg-map {
+  max-width: 90%;
+  max-height: 85%;
+  filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15));
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.map-background {
+  fill: var(--bg-parchment-dark);
+  stroke: var(--ink-medium);
+  stroke-width: 1.5;
+  transition: fill 0.3s;
+}
+
+/* Gridlines and Latitude/Longitude */
+.map-gridline {
+  stroke: var(--ink-medium);
+  opacity: 0.15;
+  stroke-width: 1;
+  stroke-dasharray: 4, 4;
+}
+
+.map-grid-label {
+  font-family: var(--font-header);
+  font-size: 10px;
+  fill: var(--ink-light);
+  opacity: 0.7;
+}
+
+/* Continents / Landmass styling */
+.landmass {
+  fill: var(--bg-parchment);
+  stroke: var(--ink-medium);
+  stroke-width: 1.2;
+  transition: all 0.4s ease;
+}
+
+.landmass.interactive {
+  cursor: pointer;
+}
+
+.landmass.interactive:hover {
+  fill: var(--bg-parchment-dark);
+  filter: drop-shadow(0 0 8px var(--gold-glow));
+}
+
+.landmass.selected {
+  fill: var(--bg-parchment-dark);
+  stroke: var(--gold-primary);
+  stroke-width: 2;
+}
+
+/* Specific World Map Zoom Styles */
+.world-india-glow {
+  animation: pulse-gold-map 2.5s infinite alternate;
+}
+
+/* India Map Elements */
+.india-border {
+  fill: var(--bg-parchment);
+  stroke: var(--ink-dark);
+  stroke-width: 2.2;
+}
+
+.india-border-inner {
+  fill: none;
+  stroke: var(--gold-primary);
+  stroke-width: 0.8;
+  stroke-dasharray: 6, 4;
+}
+
+/* City Pins and Anchors */
+.city-pin {
+  cursor: pointer;
+}
+
+.city-pin:hover .pin-marker {
+  fill: var(--gold-light);
+  stroke: var(--ink-dark);
+  r: 9;
+}
+
+.city-pin:hover .pin-label {
+  fill: var(--gold-primary);
+  font-weight: bold;
+}
+
+.pin-marker {
+  fill: var(--gold-primary);
+  stroke: var(--ink-dark);
+  stroke-width: 2;
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
+}
+
+.pin-marker.selected {
+  fill: var(--accent-red);
+  r: 10;
+  animation: pulse-red-pin 1.5s infinite;
+}
+
+.pin-marker.origin {
+  fill: var(--accent-green);
+  r: 10;
+  animation: pulse-green-pin 1.5s infinite;
+}
+
+.pin-label {
+  font-family: var(--font-header);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--ink-dark);
+  text-anchor: middle;
+  user-select: none;
+  transition: all 0.3s ease;
+}
+
+/* Compass Rose */
+.compass-rose {
+  transform-origin: center;
+  animation: compass-slow-drift 40s infinite linear;
+}
+
+/* Travel Path (SVG Line) */
+.travel-path {
+  fill: none;
+  stroke: var(--gold-light);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 10, 10;
+  animation: travel-line-flow 1.5s infinite linear;
+  filter: drop-shadow(0 0 6px var(--gold-light));
+}
+
+.travel-path-back {
+  fill: none;
+  stroke: rgba(0,0,0,0.15);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+/* Route Glassmorphic Panel (Sidebar) */
+.planner-panel {
+  width: 460px;
+  height: 100%;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  border-left: 2px solid var(--gold-primary);
+  color: var(--glass-text);
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-glass);
+  transform: translateX(100%);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  position: absolute;
+  right: 0;
+  top: 0;
+  z-index: 20;
+}
+
+.planner-panel.open {
+  transform: translateX(0);
+}
+
+.panel-header {
+  padding: 25px 25px 15px 25px;
+  border-bottom: 1px solid var(--glass-border);
+  position: relative;
+}
+
+.panel-header h2 {
+  font-family: var(--font-header);
+  font-size: 1.8rem;
+  letter-spacing: 1.5px;
+  color: var(--gold-light);
+}
+
+.panel-subtitle {
+  font-family: var(--font-handwritten);
+  color: var(--bg-parchment);
+  font-size: 1.3rem;
+  margin-top: 4px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  background: transparent;
+  border: none;
+  color: var(--bg-parchment);
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+
+.close-btn:hover {
+  color: var(--gold-light);
+}
+
+.panel-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Form Styles inside Glass panel */
+.routing-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  padding: 15px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-family: var(--font-header);
+  font-size: 0.85rem;
+  color: var(--gold-light);
+  letter-spacing: 1px;
+}
+
+.vintage-select {
+  background: var(--bg-parchment-dark);
+  border: 1.5px solid var(--gold-primary);
+  color: var(--ink-dark);
+  padding: 10px;
+  font-size: 0.9rem;
+  font-family: var(--font-ui);
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.vintage-select:focus {
+  border-color: var(--gold-light);
+  box-shadow: 0 0 5px var(--gold-glow);
+}
+
+/* Route details and metrics */
+.route-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.metric-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 12px;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.metric-card .val {
+  font-family: var(--font-header);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--gold-light);
+}
+
+.metric-card .lbl {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--bg-parchment-dark);
+  margin-top: 4px;
+}
+
+/* Transportation Cards */
+.transport-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.transport-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  padding: 15px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.transport-card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+}
+
+.transport-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.transport-type {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-header);
+  font-size: 1.1rem;
+  color: var(--gold-light);
+}
+
+.transport-duration {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--bg-parchment);
+}
+
+.transport-detail {
+  font-size: 0.85rem;
+  margin-bottom: 12px;
+  color: rgba(246, 239, 224, 0.75);
+  line-height: 1.4;
+}
+
+.transport-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.transport-days {
+  font-size: 0.75rem;
+  color: var(--bg-parchment-dark);
+}
+
+.btn-ticket-link {
+  background: var(--gold-primary);
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-family: var(--font-header);
+  font-weight: bold;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid var(--gold-primary);
+}
+
+.btn-ticket-link:hover {
+  background: var(--gold-light);
+  color: var(--ink-dark);
+  box-shadow: 0 0 8px var(--gold-glow);
+}
+
+/* Attractions Display */
+.attractions-section {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.attractions-title {
+  font-family: var(--font-header);
+  font-size: 1.2rem;
+  color: var(--gold-light);
+  border-bottom: 1px solid var(--glass-border);
+  padding-bottom: 6px;
+  margin-top: 10px;
+}
+
+.attractions-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.attraction-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.attraction-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  background-color: var(--ink-dark);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.attraction-info {
+  padding: 15px;
+}
+
+.attraction-info h4 {
+  font-family: var(--font-header);
+  font-size: 1.05rem;
+  color: var(--bg-parchment);
+  margin-bottom: 6px;
+}
+
+.attraction-info p {
+  font-size: 0.85rem;
+  color: rgba(246, 239, 224, 0.7);
+  line-height: 1.4;
+  margin-bottom: 10px;
+}
+
+.attraction-metadata {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.75rem;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 8px;
+  border-radius: 4px;
+  color: var(--bg-parchment-dark);
+}
+
+.attraction-metadata div {
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Requirements & Safety Checklist styling */
+.checklist-section {
+  background: rgba(139, 38, 38, 0.1);
+  border: 1px solid rgba(139, 38, 38, 0.2);
+  border-radius: 8px;
+  padding: 15px;
+}
+
+.checklist-section.safety {
+  background: rgba(58, 95, 67, 0.1);
+  border: 1px solid rgba(58, 95, 67, 0.2);
+}
+
+.checklist-title {
+  font-family: var(--font-header);
+  font-size: 1rem;
+  color: var(--gold-light);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.checklist-list {
+  list-style-type: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.checklist-list li {
+  font-size: 0.8rem;
+  color: rgba(246, 239, 224, 0.8);
+  line-height: 1.4;
+  position: relative;
+  padding-left: 18px;
+}
+
+.checklist-list li::before {
+  content: "✦";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--gold-light);
+  font-size: 0.7rem;
+}
+
+/* Special Vintage Map decorations */
+.vintage-sea-label {
+  font-family: var(--font-handwritten);
+  font-size: 24px;
+  fill: var(--ink-light);
+  opacity: 0.35;
+  text-anchor: middle;
+}
+
+.vintage-map-title {
+  font-family: var(--font-header);
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  fill: var(--ink-dark);
+  text-anchor: middle;
+}
+
+.vintage-map-subtitle {
+  font-family: var(--font-handwritten);
+  font-size: 16px;
+  fill: var(--ink-medium);
+  text-anchor: middle;
+}
+
+.sea-monster {
+  opacity: 0.35;
+  transition: opacity 0.5s;
+}
+
+.sea-monster:hover {
+  opacity: 0.7;
+}
+
+/* Animations */
+@keyframes pulse-gold-map {
+  0% {
+    fill: var(--bg-parchment);
+    filter: drop-shadow(0 0 2px rgba(214, 175, 90, 0.2));
+  }
+  100% {
+    fill: var(--bg-parchment-dark);
+    filter: drop-shadow(0 0 12px rgba(214, 175, 90, 0.55));
+  }
+}
+
+@keyframes pulse-red-pin {
+  0% { r: 9; filter: drop-shadow(0 0 2px rgba(139, 38, 38, 0.5)); }
+  50% { r: 12; filter: drop-shadow(0 0 10px rgba(139, 38, 38, 0.9)); }
+  100% { r: 9; filter: drop-shadow(0 0 2px rgba(139, 38, 38, 0.5)); }
+}
+
+@keyframes pulse-green-pin {
+  0% { r: 9; filter: drop-shadow(0 0 2px rgba(58, 95, 67, 0.5)); }
+  50% { r: 12; filter: drop-shadow(0 0 10px rgba(58, 95, 67, 0.9)); }
+  100% { r: 9; filter: drop-shadow(0 0 2px rgba(58, 95, 67, 0.5)); }
+}
+
+@keyframes pulse-blue-pos {
+  0% { r: 10; opacity: 0.8; }
+  100% { r: 24; opacity: 0; }
+}
+
+@keyframes compass-slow-drift {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes travel-line-flow {
+  0% { stroke-dashoffset: 20; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Voice search animation */
+.voice-listening-pulse {
+  animation: voice-pulse-red 1s infinite alternate;
+}
+
+@keyframes voice-pulse-red {
+  0% { box-shadow: 0 0 2px #8b2626; }
+  100% { box-shadow: 0 0 12px #ef4444; }
+}
+
+/* Splash/Instruction overlay */
+.map-instructions {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Dashboard Hover transitions */
+.trip-card-hover {
+  transition: all 0.3s;
+}
+.trip-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-primary) !important;
+  box-shadow: var(--shadow-vintage);
+}
+
+.search-item-hover {
+  transition: background-color 0.2s;
+}
+.search-item-hover:hover {
+  background-color: rgba(214, 175, 90, 0.12) !important;
+}
+
+.suggestion-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-primary) !important;
+  box-shadow: var(--shadow-vintage);
+}
+
+/* Responsive Overrides */
+@media (max-width: 900px) {
+  .map-workspace {
+    flex-direction: column;
+  }
+  
+  .planner-panel {
+    width: 100%;
+    height: 60%;
+    transform: translateY(100%);
+    border-left: none;
+    border-top: 2px solid var(--gold-primary);
+    top: auto;
+    bottom: 0;
+  }
+  
+  .planner-panel.open {
+    transform: translateY(0);
+  }
+  
+  .main-header {
+    padding: 0 20px;
+  }
+  
+  .desktop-nav {
+    display: none !important;
+  }
+  
+  .mobile-nav-toggle {
+    display: flex !important;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Print Media Stylesheet - Printable PDF Itinerary Layout */
+@media print {
+  body, html {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Hide non-report interface elements */
+  .main-header,
+  .app-footer,
+  .map-workspace,
+  .dashboard-view,
+  .portfolio-view,
+  .logo-section,
+  .mobile-nav-toggle,
+  .desktop-nav,
+  .hide-scrollbar,
+  button,
+  a.btn-ticket-link,
+  .close-btn,
+  form,
+  .app-container > div:last-child, /* floating chatbot */
+  iframe,
+  .vintage-select,
+  header,
+  footer,
+  svg {
+    display: none !important;
+  }
+
+  /* Exclude maps canvas and other tabs */
+  .planner-panel {
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    left: 0 !important;
+    top: 0 !important;
+    transform: none !important;
+    background: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: block !important;
+    color: #000 !important;
+    padding: 0 !important;
+  }
+
+  .panel-header {
+    background: none !important;
+    border-bottom: 2px solid #000 !important;
+    color: #000 !important;
+    padding: 0 0 10px 0 !important;
+  }
+
+  .panel-header h2 {
+    font-size: 22pt !important;
+    color: #000 !important;
+  }
+
+  .panel-subtitle {
+    font-size: 13pt !important;
+    color: #444 !important;
+  }
+
+  /* Force display the active panel content print sheet */
+  .panel-content {
+    display: block !important;
+    padding: 20px 0 !important;
+  }
+
+  .ai-planner-tab {
+    display: block !important;
+  }
+
+  .attractions-title {
+    font-size: 15pt !important;
+    color: #000 !important;
+    border-bottom: 1.5px solid #000 !important;
+    margin-top: 25px !important;
+    padding-bottom: 4px !important;
+    page-break-after: avoid;
+  }
+
+  /* Formats visual travel timeline cards for paper */
+  .ai-planner-tab div[style*="border-left"] {
+    border-left: 2px solid #000 !important;
+    padding-left: 15px !important;
+  }
+
+  .ai-planner-tab div[style*="background"] {
+    background: none !important;
+    border: 1px solid #ccc !important;
+    color: #000 !important;
+    page-break-inside: avoid;
+    margin-bottom: 15px !important;
+    padding: 10px !important;
+  }
+
+  .ai-planner-tab h4 {
+    font-size: 13pt !important;
+    color: #000 !important;
+    margin-bottom: 5px !important;
+  }
+
+  .checklist-section {
+    background: none !important;
+    border: 1px solid #000 !important;
+    color: #000 !important;
+    margin-top: 30px !important;
+    page-break-inside: avoid;
+    padding: 15px !important;
+  }
+
+  .checklist-title {
+    color: #000 !important;
+  }
+
+  .checklist-list li {
+    color: #222 !important;
+  }
+}
