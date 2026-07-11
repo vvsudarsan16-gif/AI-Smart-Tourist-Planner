@@ -101,25 +101,6 @@ VITE_OPENROUTE_API_KEY=YOUR_API_KEY
 
 ---
 
-## 📸 Screenshots
-
-### Home Page
-
-(Add Screenshot Here)
-
-### Route Planning
-
-(Add Screenshot Here)
-
-### Weather Module
-
-(Add Screenshot Here)
-
-### Tourist Places
-
-(Add Screenshot Here)
-
----
 
 ## 📈 Future Enhancements
 
@@ -154,7 +135,7 @@ VITE_OPENROUTE_API_KEY=YOUR_API_KEY
 
 ## 👨‍💻 Author
 
-**V. V. N. D. K. Sudarsan**
+V.V.N.D.K.Sudarsan
 
 B.Tech Artificial Intelligence & Data Science
 
